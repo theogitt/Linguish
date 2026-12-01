@@ -40,17 +40,19 @@ public class GlyphGrid : MonoBehaviour
 
     public void validatePhrase()
     {
-        Word[] graphs = new Word[6];
+        Grapheme[] graphs = new Grapheme[6];
+        int[] rotations = new int[6];
         //Makes a list of graphemes from the attached parts
         foreach(KeyValuePair<RectTransform, int> keyValuePair in usedTransforms)
         {
             graphs[keyValuePair.Value] = keyValuePair.Key.GetComponent<GraphemeDragger>().getGrapheme();
+            rotations[keyValuePair.Value] = keyValuePair.Key.GetComponent<GraphemeDragger>().getRotation();
         }
         
         //If a part of the correct phrase is not correct then return false
         for(int i = 0; i < 6; i++)
         {
-            if(correctPhrase.composition[i] != graphs[i])
+            if(correctPhrase.composition[i] != graphs[i] || correctPhrase.rotations[i] != rotations[i])
             {
                 phraseValidated.Invoke(false);
                 return;

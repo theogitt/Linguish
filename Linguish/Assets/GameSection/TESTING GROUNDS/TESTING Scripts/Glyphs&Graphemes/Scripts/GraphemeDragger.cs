@@ -9,9 +9,11 @@ public class GraphemeDragger : MonoBehaviour
     private RectTransform rectTransform;
     private static RectTransform currentlyHeldTransform = null;
     private Vector3 resetPosition;
-    [SerializeField] private Word grapheme;
-    [SerializeField] private int rotation;
+    private bool duplicateCreated = false;
+    [SerializeField] private Grapheme grapheme;
+    [SerializeField] private int rotation = 0;
     [SerializeField] GameObject gameObjec;
+    [SerializeField] Transform icon;
     
     private void Awake()
     {
@@ -26,11 +28,13 @@ public class GraphemeDragger : MonoBehaviour
     }
     public void toggleDrag()
     {
+        Debug.Log("Running");
         if(currentlyHeldTransform != null)
         {
             if(currentlyHeldTransform != rectTransform) return;
         }
-        createDuplicate();
+        if(!this.duplicateCreated)createDuplicate();
+        this.duplicateCreated = true;
         this.isDragging = !this.isDragging;
         if (!this.isDragging)
         {
@@ -45,15 +49,26 @@ public class GraphemeDragger : MonoBehaviour
 
     public void createDuplicate()
     {
-        Instantiate(gameObjec, resetPosition, quaternion.identity, transform.parent);
+        Instantiate(gameObject, resetPosition, Quaternion.Euler(Vector3.zero), transform.parent);
     }
 
     private void Update() {
         if(isDragging) rectTransform.position = Input.mousePosition;
+        
+        if(Input.GetMouseButtonDown(1) && isDragging)
+        {
+            this.rotation = (this.rotation+1)%4;
+            icon.rotation = Quaternion.Euler(new Vector3(0,0,90 * this.rotation));
+        }
     }
 
-    public Word getGrapheme()
+    public Grapheme getGrapheme()
     {
         return this.grapheme;
+    }
+
+    public int getRotation()
+    {
+        return this.rotation;
     }
 }
