@@ -15,12 +15,13 @@ public class GraphemeDictionary : MonoBehaviour
 
     [Header("Selected Grapheme Display")]
     [SerializeField] private Image displayImage;
+    [SerializeField] private Image symbolImage;
     [SerializeField] private TextMeshProUGUI displayText;
+    private Word[] wordsOfCategory;
     public List<Word> UnlockedGraphemes
     {
         get {return this.unlockedGraphemes;}
     }
-
     public void unlockGrapheme(Word grapheme)
     {
         if(unlockedGraphemes.Contains(grapheme)) return;
@@ -32,29 +33,46 @@ public class GraphemeDictionary : MonoBehaviour
     {
         StringBuilder returnString = new StringBuilder();
 
-        // foreach(Word g in unlockedGraphemes)
-        //     returnString.Append(g.graphemeMeaning + "\n");
+        foreach(Word g in unlockedGraphemes)
+            returnString.Append(g.wordMeaning + "\n");
         
         return returnString.ToString();
     }
 
     private void Start()
     {
+        populateDictionary(WordCategory.Verb);
+    }
+
+    public void populateDictionary(WordCategory wordCategory)
+    {
         GlyphDictionaryIcon[] icons = GetComponentsInChildren<GlyphDictionaryIcon>();
-        for(int i = 0; i < unlockedGraphemes.Count; i++)
+        wordsOfCategory = getCategoryCount(wordCategory).ToArray();
+        for(int i = 0; i < wordsOfCategory.Length; i++)
         {
-            icons[i].setVisual(unlockedGraphemes[i]);
+            icons[i].setVisual(wordsOfCategory[i]);
         }
-        for(int i = unlockedGraphemes.Count; i < icons.Length; i++)
+        for(int i = wordsOfCategory.Length; i < icons.Length; i++)
         {
             icons[i].setVisual(nullGrapheme);
         }
     }
 
-    public void displaySelectedGrapheme(int dictionarySelection, int angle = 0)
+    public void displaySelectedGrapheme(int dictionarySelection)
     {
-        this.displayImage.transform.rotation = Quaternion.Euler(0,0,90 * angle);
-        //this.displayImage.sprite = unlockedGraphemes[dictionarySelection].graphemeImage;
-        //this.displayText.text = unlockedGraphemes[dictionarySelection].graphemeMeanings[angle];
+        this.displayImage.sprite = wordsOfCategory[dictionarySelection].wordImage;
+        this.displayText.text = wordsOfCategory[dictionarySelection].wordMeaning;
+    }
+
+    private List<Word> getCategoryCount(WordCategory wordCategory)
+    {
+        List<Word> wordsOfCategory = new List<Word>();
+        foreach(Word grapheme in unlockedGraphemes)
+        {
+            if(grapheme.wordCategory == wordCategory)
+                wordsOfCategory.Add(grapheme);
+        }
+
+        return wordsOfCategory;
     }
 }

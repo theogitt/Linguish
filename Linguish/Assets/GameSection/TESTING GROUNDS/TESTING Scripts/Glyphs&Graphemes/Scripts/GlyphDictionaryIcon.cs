@@ -37,14 +37,14 @@ public class GlyphDictionaryIcon : MonoBehaviour
     {
         if(grapheme == null) return;
         this.currentAngle = 0;
-        //graphemeImage.sprite = grapheme.graphemeImage;
-        //if(visualStyle == VisualStyle.IMAGE_AND_TEXT) graphemeName.text = grapheme.graphemeMeanings[currentAngle];
+        graphemeImage.sprite = grapheme.wordImage;
+        if(visualStyle == VisualStyle.IMAGE_AND_TEXT) graphemeName.text = grapheme.wordMeaning;
     }
 
     public void selectGrapheme()
     {
         transform.GetComponentInParent<GraphemeDictionary>()
-            .displaySelectedGrapheme(transform.GetSiblingIndex(), currentAngle);
+            .displaySelectedGrapheme(transform.GetSiblingIndex());
         selectedGrapheme = (RectTransform)this.transform;
     }
 
