@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88d6f1d56a975c04d8a8c7c6c712798a, type: 3}
+  m_Name: CollectionQuest
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  questName: Tutorial Collection
+  questDescription: Please collect
+  questType: 0
+  requiredObjects:
+  - {fileID: 11400000, guid: df068a8eebee5ad4f890511b533d84a0, type: 2}
+  - {fileID: 11400000, guid: a16755d39cb3c174793b13d09bea9969, type: 2}
+  - {fileID: 11400000, guid: 82fbdc3d60cf3554db72c2ea2d78a020, type: 2}
+  requiredWordToCraft: {fileID: 0}
