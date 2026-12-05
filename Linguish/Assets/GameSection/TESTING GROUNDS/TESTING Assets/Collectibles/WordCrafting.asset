@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88d6f1d56a975c04d8a8c7c6c712798a, type: 3}
+  m_Name: WordCrafting
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  questName: Hallo
+  questDescription: CRAFT DANGER
+  questType: 1
+  requiredObjects: []
+  requiredWordToCraft: {fileID: 11400000, guid: d73d6052aa2d2d14c90e28da53694a5b, type: 2}

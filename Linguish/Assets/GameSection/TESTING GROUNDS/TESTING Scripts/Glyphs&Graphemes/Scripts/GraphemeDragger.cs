@@ -24,7 +24,7 @@ public class GraphemeDragger : MonoBehaviour
     }
 
     private void OnEnable() {
-        transform.position = resetPosition;
+        if(duplicateCreated) Destroy(this.gameObject);
     }
     public void toggleDrag()
     {
