@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4675469529268840235
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7902306597718456409}
+  m_Layer: 0
+  m_Name: Speech Bubble Helper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7902306597718456409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4675469529268840235}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5067345216508979668}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6737043496186428012
 GameObject:
   m_ObjectHideFlags: 0
@@ -26,7 +57,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5067345216508979668}
@@ -64,6 +95,7 @@ Transform:
   m_Children:
   - {fileID: 5977979615936003663}
   - {fileID: 4778920601138059402}
+  - {fileID: 7902306597718456409}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &637753643705489911
@@ -79,6 +111,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInterectable_TESTING
   Data: {fileID: 11400000, guid: ae993cc8a01b48a4484b81e852500f71, type: 2}
+  dialogueUI: {fileID: 0}
+  speechBubbleUI: {fileID: 0}
+  speechBubblePoint: {fileID: 7902306597718456409}
 --- !u!114 &853941118393025034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94,7 +129,7 @@ MonoBehaviour:
   interactableData: {fileID: 11400000, guid: de148c20f0a17ba47844c93f6a42baf5, type: 2}
   npcData: {fileID: 11400000, guid: ae993cc8a01b48a4484b81e852500f71, type: 2}
   npcInteractable: {fileID: 0}
-  interactionHelper: {fileID: 0}
+  interactionHelper: {fileID: 4778920601138059402}
 --- !u!1 &8825341822904372856
 GameObject:
   m_ObjectHideFlags: 0
