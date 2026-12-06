@@ -30,6 +30,7 @@ public class GlyphGrid : MonoBehaviour
             }
         }
         if(usedTransforms.ContainsKey(rectTransform)) usedTransforms.Remove(rectTransform);
+        Destroy(rectTransform.gameObject);
     }
 
     public void assignGrapheme(int index, RectTransform rectTransform)
@@ -37,6 +38,8 @@ public class GlyphGrid : MonoBehaviour
         if(!usedTransforms.ContainsKey(rectTransform)) usedTransforms.Add(rectTransform, index);
         else usedTransforms[rectTransform] = index;
     }
+
+    public void assignWord(Word word) => this.correctPhrase = word;
 
     public void validatePhrase()
     {
