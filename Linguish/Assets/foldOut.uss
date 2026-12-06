@@ -1,0 +1,20 @@
+:root {
+    width: auto;
+    align-self: flex-start;
+    justify-content: center;
+    margin-top: -578px;
+}
+
+.button {
+    width: 282px;
+    height: 82px;
+    font-size: 50px;
+    -unity-font-definition: url("project://database/Assets/Fonts/ChelseaMarket-Regular.ttf?fileID=12800000&guid=bb6e1115962ac114492ea8324a97f30e&type=3#ChelseaMarket-Regular");
+}
+
+#foldout > .unity-foldout__toggle {
+    background-image: url("project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1304905567622442630&guid=1e132c7d52579e94b8cc02d6318a9869&type=3#arrow-down@2x");
+    background-color: rgb(0, 0, 0);
+    height: 100px;
+    width: 100px;
+}
