@@ -249,6 +249,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInterectable_TESTING
   Data: {fileID: 0}
   dialogueUI: {fileID: 0}
+  speechBubbleUI: {fileID: 0}
+  speechBubblePoint: {fileID: 0}
 --- !u!114 &74422688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,10 +263,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 652b9a96d8d1c6d4c99465e666c81b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableInfo_TESTING
-  interactableData: {fileID: 0}
-  npcData: {fileID: 0}
-  npcInteractable: {fileID: 0}
-  interactionHelper: {fileID: 0}
 --- !u!1 &145225616
 GameObject:
   m_ObjectHideFlags: 0
@@ -676,6 +674,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInterectable_TESTING
   Data: {fileID: 11400000, guid: ad0453436eea97b45892c666bea46291, type: 2}
   dialogueUI: {fileID: 0}
+  speechBubbleUI: {fileID: 0}
+  speechBubblePoint: {fileID: 0}
 --- !u!114 &272336768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -692,6 +692,11 @@ MonoBehaviour:
   npcData: {fileID: 11400000, guid: ad0453436eea97b45892c666bea46291, type: 2}
   npcInteractable: {fileID: 0}
   interactionHelper: {fileID: 0}
+--- !u!4 &301528066 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7902306597718456409, guid: a088d42a6968aff4790ac03e6b15006a, type: 3}
+  m_PrefabInstance: {fileID: 391142171}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &334978194
 GameObject:
   m_ObjectHideFlags: 0
@@ -949,6 +954,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInterectable_TESTING
   Data: {fileID: 11400000, guid: 54ed4a4aaca5ec5419e441c17184eeb5, type: 2}
   dialogueUI: {fileID: 0}
+  speechBubbleUI: {fileID: 0}
+  speechBubblePoint: {fileID: 0}
 --- !u!114 &346945181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1340,10 +1347,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 652b9a96d8d1c6d4c99465e666c81b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableInfo_TESTING
-  interactableData: {fileID: 0}
-  npcData: {fileID: 0}
-  npcInteractable: {fileID: 0}
-  interactionHelper: {fileID: 0}
 --- !u!1001 &933273667
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1493,6 +1496,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7462119398409469226, guid: 72eca03f231b91a4e95bcac9e3f0ddf4, type: 3}
+      propertyPath: speechBubblePoint
+      value: 
+      objectReference: {fileID: 301528066}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1740,6 +1747,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInterectable_TESTING
   Data: {fileID: 11400000, guid: d04ee92f49296b44097255ed22c29632, type: 2}
   dialogueUI: {fileID: 0}
+  speechBubbleUI: {fileID: 0}
+  speechBubblePoint: {fileID: 0}
 --- !u!114 &1222139720
 MonoBehaviour:
   m_ObjectHideFlags: 0

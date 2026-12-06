@@ -19,4 +19,8 @@ MonoBehaviour:
   npcImage: {fileID: 0}
   npcDialogue: Hello, Anthony here, this is just a test dialgoue to figure out if
     Dialogue system works
-  npcSpeechBubble: []
+  npcSpeechBubble:
+  - Hello, traveller!
+  - I haven't seen you flop around this creeks before
+  - Are you from another island? Or another world...
+  - Well, safe travels!

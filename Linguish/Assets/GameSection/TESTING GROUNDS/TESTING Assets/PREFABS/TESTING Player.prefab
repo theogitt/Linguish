@@ -186,8 +186,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInterection_TESTING
   interactionRange: 2
   interactionKey: 101
-  advanceDialogue: 32
+  advanceDialogue: 9
   dialogueUI: {fileID: 0}
+  speechBubbleUI: {fileID: 0}
 --- !u!114 &6182901353073214784
 MonoBehaviour:
   m_ObjectHideFlags: 0
