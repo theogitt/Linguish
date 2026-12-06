@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.nobi.roundedcorners": "file:C:/Users/anziv/Downloads/Unity_UI_Rounded_Corners-master/Unity_UI_Rounded_Corners-master",
+    "com.nobi.roundedcorners": "https://github.com/kirevdokimov/Unity-UI-Rounded-Corners.git",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.navigation": "2.0.12",
     "com.unity.cinemachine": "3.1.7",
