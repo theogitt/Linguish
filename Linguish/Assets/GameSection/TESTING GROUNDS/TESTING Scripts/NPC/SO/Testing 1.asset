@@ -20,7 +20,8 @@ MonoBehaviour:
   npcDialogue: Hello, Anthony here, this is just a test dialgoue to figure out if
     Dialogue system works
   npcSpeechBubble:
-  - Hello, traveller!
-  - I haven't seen you flop around this creeks before
-  - Are you from another island? Or another world...
+  - "\u306A\u3057"
+  - "\u306A\u3061"
+  - "\u306A\u306B"
   - Well, safe travels!
+  npcConditionalSpeechBubble: []
