@@ -12,6 +12,7 @@ namespace Game.Testing
 
         [SerializeField] private SpeechBubbleUI speechBubbleUI;
         [SerializeField] private Transform speechBubblePoint;
+        [SerializeField] private Transform ripplePoint;
 
         // private bool isTalking = false;
 
@@ -56,10 +57,7 @@ namespace Game.Testing
                 {
                     if (speechBubbleUI != null)
                     {
-                        speechBubbleUI.StartSpeechBubbleSequence(
-                            Data,
-                            speechBubblePoint
-                        );
+                        speechBubbleUI.StartSpeechBubbleSequence(Data, speechBubblePoint, ripplePoint);
                     }
                 }
             }

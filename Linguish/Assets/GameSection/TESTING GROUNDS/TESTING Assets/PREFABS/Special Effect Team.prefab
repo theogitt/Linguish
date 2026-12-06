@@ -232,7 +232,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6830682191778694641}
   m_Layer: 0
-  m_Name: Dialogue Effects
+  m_Name: Effects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -264,8 +264,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8412050821769918732}
   m_Layer: 0
-  m_Name: Dialogue Ripple
-  m_TagString: Untagged
+  m_Name: Ripple
+  m_TagString: Ripple
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

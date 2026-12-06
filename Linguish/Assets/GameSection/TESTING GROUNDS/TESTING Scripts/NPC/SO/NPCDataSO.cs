@@ -19,6 +19,9 @@ namespace Game.Testing
 
         [TextArea(2, 5)]
         public string[] npcSpeechBubble;
+
+        [TextArea(2, 5)]
+        public string[] npcConditionalSpeechBubble;
     }
 
 }

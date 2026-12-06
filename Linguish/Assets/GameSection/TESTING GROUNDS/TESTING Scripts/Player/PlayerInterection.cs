@@ -15,11 +15,15 @@ namespace Game.Testing
          */
 
         [SerializeField] private float interactionRange = 2f;
+
         public KeyCode interactionKey = KeyCode.E;
         public KeyCode advanceDialogue = KeyCode.Tab;
 
+        [Header("Speech Bubble/Dialogue UI")]
         [SerializeField] private DialogueUI dialogueUI;
         [SerializeField] private SpeechBubbleUI speechBubbleUI;
+        [SerializeField] private float speechBubbleRange = 3f;
+        private NPCInterectable currentSpeechBubbleNPC;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -83,6 +87,14 @@ namespace Game.Testing
                 if (interactableNPC != null)
                 {
                     interactableNPC.Interact();
+
+                    if (speechBubbleUI != null)
+                    {
+                        if (speechBubbleUI.isSpeechBubbleActive == true)
+                        {
+                            currentSpeechBubbleNPC = interactableNPC;
+                        }
+                    }
                 }
 
                 else
@@ -97,8 +109,20 @@ namespace Game.Testing
                 {
                     if (Input.GetKeyDown(advanceDialogue))
                     {
-                        speechBubbleUI.ShowNextSpeechBubble();
+                        if (isSpeechBubbleNPCInRange() == true)
+                        {
+                            speechBubbleUI.ShowNextSpeechBubble();
+
+                        }
                     }
+                    return;
+                }
+
+                if (Input.GetKeyDown(KeyCode.Z))
+                {
+                    speechBubbleUI.CloseSpeechBubble();
+
+                    currentSpeechBubbleNPC = null;
                     return;
                 }
             }
@@ -111,6 +135,31 @@ namespace Game.Testing
                 if (dialogueUI.IsDialogueOpen() == true)
                 {
                     return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool isSpeechBubbleNPCInRange()
+        {
+            if (currentSpeechBubbleNPC == null)
+            {
+                return false;
+            }
+
+            Collider[] nearbyObjects = Physics.OverlapSphere(transform.position, speechBubbleRange);
+
+            foreach (Collider objects in nearbyObjects)
+            {
+                if (objects.CompareTag("Interactable"))
+                {
+                    NPCInterectable npc = objects.GetComponentInParent<NPCInterectable>();
+
+                    if (npc == currentSpeechBubbleNPC)
+                    {
+                        return true;
+                    }
                 }
             }
 
@@ -145,6 +194,18 @@ namespace Game.Testing
             }
 
             return closestInteractable;
+        }
+
+//Please no one should change this code
+        private void OnDrawGizmosSelected()
+        {
+            // Regular interaction range
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(transform.position,interactionRange);
+
+            // Speech bubble advancement range
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(transform.position,speechBubbleRange);
         }
     }
 }

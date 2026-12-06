@@ -251,6 +251,7 @@ MonoBehaviour:
   dialogueUI: {fileID: 0}
   speechBubbleUI: {fileID: 0}
   speechBubblePoint: {fileID: 0}
+  ripplePoint: {fileID: 0}
 --- !u!114 &74422688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -676,6 +677,7 @@ MonoBehaviour:
   dialogueUI: {fileID: 0}
   speechBubbleUI: {fileID: 0}
   speechBubblePoint: {fileID: 0}
+  ripplePoint: {fileID: 0}
 --- !u!114 &272336768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -956,6 +958,7 @@ MonoBehaviour:
   dialogueUI: {fileID: 0}
   speechBubbleUI: {fileID: 0}
   speechBubblePoint: {fileID: 0}
+  ripplePoint: {fileID: 0}
 --- !u!114 &346945181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1749,6 +1752,7 @@ MonoBehaviour:
   dialogueUI: {fileID: 0}
   speechBubbleUI: {fileID: 0}
   speechBubblePoint: {fileID: 0}
+  ripplePoint: {fileID: 0}
 --- !u!114 &1222139720
 MonoBehaviour:
   m_ObjectHideFlags: 0
