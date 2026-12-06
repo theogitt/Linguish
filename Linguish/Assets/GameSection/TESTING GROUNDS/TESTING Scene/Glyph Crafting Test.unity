@@ -717,6 +717,46 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!21 &960594318
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _WidthHeightRadius: {r: 1400, g: 1000, b: 160, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &1988151872
 GameObject:
   m_ObjectHideFlags: 0
@@ -862,10 +902,58 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2987287606319337133, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a5bc70c606c13341aa4258ced8245b3, type: 2}
+    - target: {fileID: 2987287606319337133, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2987287606319337133, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2987287606319337133, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2987287606319337133, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 5295390911689705146, guid: 9a5bc70c606c13341aa4258ced8245b3, type: 2}
+    - target: {fileID: 2987287606319337133, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 2987287606319337133, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3310588541308722824, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
       propertyPath: m_Name
       value: CraftingTable
       objectReference: {fileID: 0}
+    - target: {fileID: 3933158182374733705, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3933158182374733705, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3056603
+      objectReference: {fileID: 0}
+    - target: {fileID: 3933158182374733705, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_Color.g
+      value: 0.3056603
+      objectReference: {fileID: 0}
+    - target: {fileID: 3933158182374733705, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3056603
+      objectReference: {fileID: 0}
+    - target: {fileID: 3933158182374733705, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 960594318}
     - target: {fileID: 4311374729781948899, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -949,8 +1037,59 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5985664943172612264, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 164802859318465889}
+    - targetCorrespondingSourceObject: {fileID: 5985664943172612264, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 164802859318465888}
   m_SourcePrefab: {fileID: 100100000, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+--- !u!1 &164802859318465886 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5985664943172612264, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+  m_PrefabInstance: {fileID: 164802859318465885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &164802859318465887 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3933158182374733705, guid: d3e14d4a00f7eeb4fa11951e4edaee56, type: 3}
+  m_PrefabInstance: {fileID: 164802859318465885}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164802859318465886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &164802859318465888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164802859318465886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.15471691, g: 0.15471691, b: 0.15471691, a: 0.5}
+  m_EffectDistance: {x: 3, y: 3}
+  m_UseGraphicAlpha: 1
+--- !u!114 &164802859318465889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164802859318465886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adb30198aa32dd140b5750692dd48104, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nobi.UiRoundedCorners::Nobi.UiRoundedCorners.ImageWithRoundedCorners
+  radius: 80
+  image: {fileID: 164802859318465887}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

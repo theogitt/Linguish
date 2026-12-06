@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/foldOut.uss?fileID=7433441132597879392&amp;guid=7527d05a2a80c2c4da46a99742f9b9e3&amp;type=3#foldOut"/>
+    <ui:Foldout text="" name="foldout" value="false" style="align-items: stretch; align-self: flex-start; background-image: none; -unity-background-image-tint-color: rgb(255, 255, 255); height: 65px; width: 80px;">
+        <ui:Button text="Dictionary" name="dictionaryButton" class="button"/>
+        <ui:Button text="EvolutionWIP" name="evolutionaryChartButton" class="button"/>
+    </ui:Foldout>
+</ui:UXML>

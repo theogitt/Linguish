@@ -1,0 +1,33 @@
+:root {
+    background-size: 100% 100%;
+    height: auto;
+}
+
+.header {
+    -unity-font-definition: url("project://database/Assets/Fonts/ChelseaMarket-Regular.ttf?fileID=12800000&guid=bb6e1115962ac114492ea8324a97f30e&type=3#ChelseaMarket-Regular");
+    -unity-font-style: bold;
+    justify-content: flex-start;
+    font-size: 100px;
+    -unity-text-align: upper-center;
+}
+
+.button {
+    font-size: 45px;
+    width: 265px;
+    height: 50px;
+    justify-content: flex-start;
+    align-self: center;
+    background-image: none;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+    border-bottom-left-radius: 14px;
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    margin-top: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+}
