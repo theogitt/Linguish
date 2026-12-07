@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using  UnityEngine.UI;
 
 //This is a Testing Script
 
@@ -244,6 +245,7 @@ namespace Game.Testing
         private void DisplaySpeechBubble(CanvasGroup bubble, string speech, Vector2 offset, float opacity, float scaleMultiplier, Vector3 originalScale)
         {
             RectTransform bubbleRectTransform = bubble.GetComponent<RectTransform>();
+            VerticalLayoutGroup vertLayout = bubble.GetComponent<VerticalLayoutGroup>();
 
             bubbleRectTransform.anchoredPosition = offset;
             Debug.Log("bubbleRectTransform.localScale before: " + bubbleRectTransform.localScale);
@@ -255,6 +257,11 @@ namespace Game.Testing
             TextMeshProUGUI bubbleText = bubble.GetComponentInChildren<TextMeshProUGUI>(true);
             if (bubbleText != null)
             {
+                if (speech.Length == 1){
+                    vertLayout.padding = new RectOffset(-10, -10, 10, 10);
+                    
+                }
+                else vertLayout.padding = new RectOffset(40, 40, 10, 10);
                 bubbleText.text = speech;
 
                 bubble.gameObject.SetActive(true);
