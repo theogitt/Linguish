@@ -133,6 +133,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7227336952666771099}
+  - component: {fileID: 2348466856649582685}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -157,6 +158,22 @@ Transform:
   - {fileID: 1073303616950228739}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2348466856649582685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2020720579393900762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d471e493b0760d4897405beafc40e01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectTransparencyHandler
+  transparency: 0
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 2
 --- !u!1 &6042635016278820009
 GameObject:
   m_ObjectHideFlags: 0

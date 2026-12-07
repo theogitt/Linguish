@@ -1,4 +1,5 @@
 using UnityEngine;
+//Change to Game.Main for all
 namespace Game.Testing
 {
     public class InteractableInfo : MonoBehaviour
