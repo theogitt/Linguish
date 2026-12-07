@@ -53,15 +53,15 @@ namespace Game.Testing
         void Update()
         {
 
-            if (isDialogueOpen())
-            {
-                if (Input.GetKeyDown(advanceDialogue))
-                {
-                    dialogueUI.CloseDialogue();
-                }
+            // if (isDialogueOpen())
+            // {
+            //     if (Input.GetKeyDown(advanceDialogue))
+            //     {
+            //         dialogueUI.CloseDialogue();
+            //     }
 
-                return;
-            }
+            //     return;
+            // }
 
             if (Input.GetKeyDown(interactionKey))
             {

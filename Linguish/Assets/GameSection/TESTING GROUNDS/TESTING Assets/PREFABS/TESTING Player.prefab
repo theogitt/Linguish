@@ -165,7 +165,7 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 1.9
+  m_Height: 1.2156534
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
@@ -189,6 +189,7 @@ MonoBehaviour:
   advanceDialogue: 9
   dialogueUI: {fileID: 0}
   speechBubbleUI: {fileID: 0}
+  speechBubbleRange: 3
 --- !u!114 &6182901353073214784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,6 +206,7 @@ MonoBehaviour:
   spd: 12
   SmoothTurn: 0.1
   turnSmoothVelocity: 0.1
+  gravity: -9.81
 --- !u!1001 &3085569717661591690
 PrefabInstance:
   m_ObjectHideFlags: 0

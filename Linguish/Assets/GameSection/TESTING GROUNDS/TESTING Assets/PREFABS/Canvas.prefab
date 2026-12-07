@@ -1159,8 +1159,8 @@ MonoBehaviour:
   currentBubbleOffset: {x: 0, y: 0}
   previousBubbleOffset: {x: 0, y: 160}
   oldestBubbleOffset: {x: 0, y: 220}
-  previousBubbleOpacity: 0.7
-  oldestBubbleOpacity: 0.35
+  previousBubbleOpacity: 0.8
+  oldestBubbleOpacity: 0.4
   previousBubbleScaleMultiplier: 1
   oldestBubbleScaleMultiplier: 1
 --- !u!1001 &1355550777905970291
@@ -1415,11 +1415,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8894724781189346219, guid: 1f232b6d325a4e9409979267303bd9e9, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 218.92
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8894724781189346219, guid: 1f232b6d325a4e9409979267303bd9e9, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 80
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8894724781189346219, guid: 1f232b6d325a4e9409979267303bd9e9, type: 3}
       propertyPath: m_LocalPosition.x

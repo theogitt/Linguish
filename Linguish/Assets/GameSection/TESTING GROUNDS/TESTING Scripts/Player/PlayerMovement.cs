@@ -21,6 +21,12 @@ namespace Game.Testing
         [SerializeField] public float SmoothTurn = 0.1f;
         [SerializeField] public float turnSmoothVelocity = 0.1f;
 
+        [Header ("Gravity Control(s)")]
+        [SerializeField] public float gravity = -9.81f;
+
+        private Vector3 playerVelocity;
+        private bool groundedPlayer;
+
 
         void Start()
         {
@@ -47,6 +53,21 @@ namespace Game.Testing
 
                 pController.Move(move * spd * Time.deltaTime);
             }
+
+            ApplyGravity();
+        }
+
+        private void ApplyGravity()
+        {
+            groundedPlayer = pController.isGrounded;
+
+            if (groundedPlayer && playerVelocity.y < 0)
+            {
+                playerVelocity.y = 0f;
+            }
+
+            playerVelocity.y += gravity * Time.fixedDeltaTime;
+            pController.Move(playerVelocity * Time.fixedDeltaTime);
         }
     }
 }
