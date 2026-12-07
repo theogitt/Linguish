@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d5da8e7a23404d4b85886af538478e0, type: 3}
-  m_Name: Flower
+  m_Name: Flowerr
   m_EditorClassIdentifier: Assembly-CSharp::Word
   wordImage: {fileID: 21300000, guid: 981ac604196e44a44b838988c3f78f25, type: 3}
-  wordMeaning: Flower
+  wordMeaning: FlowerAcc
   wordCategory: 1
   composition:
-  - {fileID: 11400000, guid: dff9f03091da8764da342da2a8df0c94, type: 2}
-  - {fileID: 11400000, guid: 0a3ddfeb3ccb7934e92415d5933a4fe6, type: 2}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  rotations: 000000000100000000000000000000000000000000000000
+  - {fileID: 11400000, guid: ef27a40a02233b24ab0343ca46bd1cf5, type: 2}
+  - {fileID: 11400000, guid: ef27a40a02233b24ab0343ca46bd1cf5, type: 2}
+  - {fileID: 11400000, guid: 12cdd5b86ed13834e8795d4c5ea9eccc, type: 2}
+  - {fileID: 11400000, guid: 12cdd5b86ed13834e8795d4c5ea9eccc, type: 2}
+  rotations: 000000000000000000000000000000000200000001000000

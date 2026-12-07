@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d89dade311b03a14b9bfa0f1e82e1854, type: 3}
   m_Name: Plant
   m_EditorClassIdentifier: Assembly-CSharp::Collectble
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 981ac604196e44a44b838988c3f78f25, type: 3}
   collectibleName: Plant

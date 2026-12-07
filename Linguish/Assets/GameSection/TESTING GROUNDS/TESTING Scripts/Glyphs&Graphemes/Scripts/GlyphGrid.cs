@@ -4,12 +4,14 @@ using System.Drawing;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GlyphGrid : MonoBehaviour
 {
     private Dictionary<RectTransform, int> usedTransforms = new Dictionary<RectTransform, int>();
     public Action<bool> phraseValidated;
     [SerializeField] Word correctPhrase;
+    [SerializeField] Image imageDisplay;
     private void Start() {
         phraseValidated += print;
     }
@@ -39,7 +41,12 @@ public class GlyphGrid : MonoBehaviour
         else usedTransforms[rectTransform] = index;
     }
 
-    public void assignWord(Word word) => this.correctPhrase = word;
+    public void assignWord(Word word)
+    {
+        this.correctPhrase = word;
+        this.imageDisplay.sprite = word.wordImage;
+        Debug.Log(this.imageDisplay.sprite.name);
+    } 
 
     public void validatePhrase()
     {

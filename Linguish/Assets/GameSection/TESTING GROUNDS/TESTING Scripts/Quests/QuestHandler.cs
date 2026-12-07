@@ -9,10 +9,11 @@ public class QuestHandler : MonoBehaviour
     [SerializeField] private List<Collectble> playerInventory = new List<Collectble>();
     [SerializeField] GameObject craftingMenu;
     [SerializeField] Transform itemDisplayTransform;
+    private bool wordQuestComplete = false;
 
     public void Awake()
     {
-        //FindAnyObjectByType<GlyphGrid>().phraseValidated += debugCompletion;
+        FindAnyObjectByType<GlyphGrid>().phraseValidated += completeWordQuest;
     }
 
     public void Update()
@@ -24,12 +25,21 @@ public class QuestHandler : MonoBehaviour
         }
     }
 
+    public void completeWordQuest(bool completed)
+    {
+        if(activeQuest.questType == QuestType.WordCrafting)
+        {
+            this.wordQuestComplete = completed;
+        }
+    }
+
     public void giveQuest(Quest quest)
     {
         this.activeQuest = quest;
         playerInventory.Clear();
         if(this.activeQuest.questType == QuestType.WordCrafting)
         {
+            this.wordQuestComplete = false;
             craftingMenu.SetActive(true);
             craftingMenu.GetComponentInChildren<GlyphGrid>().assignWord(this.activeQuest.requiredWordToCraft);
         }
@@ -58,7 +68,7 @@ public class QuestHandler : MonoBehaviour
         //Valudation method for if the active quest is a word crafting style quest
         if(this.activeQuest.questType == QuestType.WordCrafting)
         {
-            //return to this
+            return this.wordQuestComplete;
         }
         return false;
     }
