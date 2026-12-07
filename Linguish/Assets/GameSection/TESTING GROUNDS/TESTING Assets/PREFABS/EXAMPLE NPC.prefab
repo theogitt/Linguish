@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 5067345216508979668}
   - component: {fileID: 637753643705489911}
   - component: {fileID: 853941118393025034}
+  - component: {fileID: 4383400120937983565}
   m_Layer: 0
   m_Name: EXAMPLE NPC
   m_TagString: Untagged
@@ -163,6 +164,22 @@ MonoBehaviour:
   npcData: {fileID: 11400000, guid: ae993cc8a01b48a4484b81e852500f71, type: 2}
   npcInteractable: {fileID: 0}
   interactionHelper: {fileID: 4778920601138059402}
+--- !u!114 &4383400120937983565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197456279894324518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf0cab8e14e96104ca347042c5dae070, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestAssigner
+  quests:
+  - {fileID: 11400000, guid: 9a6649561b65499468fb4c17dc4ff5a9, type: 2}
+  - {fileID: 11400000, guid: cdd5848ca700c9942973758f35977de3, type: 2}
+  - {fileID: 11400000, guid: cdc5731fa2f71cd47b4a6d286289aaa5, type: 2}
 --- !u!1 &8825341822904372856
 GameObject:
   m_ObjectHideFlags: 0

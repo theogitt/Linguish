@@ -16,7 +16,7 @@ public class QuestAssigner : MonoBehaviour
 
     public void assignQuest()
     {
-        if(quests.Count <= 0) return;
+        if(questQueue.Count <= 0) return;
         FindAnyObjectByType<QuestHandler>().giveQuest(questQueue.Dequeue());
     }
 }

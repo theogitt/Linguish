@@ -53,54 +53,20 @@ namespace Game.Testing
         void Update()
         {
 
-            if (isDialogueOpen())
-            {
-                if (Input.GetKeyDown(advanceDialogue))
-                {
-                    dialogueUI.CloseDialogue();
-                }
+            // if (isDialogueOpen())
+            // {
+            //     if (Input.GetKeyDown(advanceDialogue))
+            //     {
+            //         dialogueUI.CloseDialogue();
+            //     }
 
-                return;
-            }
+            //     return;
+            // }
 
             if (Input.GetKeyDown(interactionKey))
             {
-                InteractableInfo interactable = GetInteractableObject();
-
-                if (interactable == null)
-                {
-                    return;
-                }
-
-                Debug.Log("Interacted with: " + interactable.name);
-
-                /*
-                 * PLEASE READ ME FIRST
-                 * Here we can have the logic to grab an item,
-                 * open doors, etc.
-                 * Like interactable events kind of stuff.
-                 */
-
-                //NPC
-                NPCInterectable interactableNPC = interactable.GetComponentInParent<NPCInterectable>();
-
-                if (interactableNPC != null)
-                {
-                    interactableNPC.Interact();
-
-                    if (speechBubbleUI != null)
-                    {
-                        if (speechBubbleUI.isSpeechBubbleActive == true)
-                        {
-                            currentSpeechBubbleNPC = interactableNPC;
-                        }
-                    }
-                }
-
-                else
-                {
-                    Debug.Log("This interable doesn't have the NPC component.");
-                }
+                InteractionCheckNPC();
+                InteractionCheckCollectible();
             }
 
             if (speechBubbleUI != null)
@@ -111,8 +77,11 @@ namespace Game.Testing
                     {
                         if (isSpeechBubbleNPCInRange() == true)
                         {
-                            speechBubbleUI.ShowNextSpeechBubble();
-
+                            if(ProgressQuest())
+                            {
+                                speechBubbleUI.ShowNextSpeechBubble();
+                                FindAnyObjectByType<QuestHandler>().displayItem(null);
+                            }
                         }
                     }
                     return;
@@ -125,6 +94,78 @@ namespace Game.Testing
                     currentSpeechBubbleNPC = null;
                     return;
                 }
+            }
+        }
+
+        private bool ProgressQuest()
+        {
+            if (!FindAnyObjectByType<QuestHandler>().checkQuestForCompletion()) return false;
+
+            QuestAssigner questAssigner = GetQuestAssigner();
+            questAssigner?.assignQuest();
+            return true;
+        }
+
+        private QuestAssigner GetQuestAssigner()
+        {
+            Collider[] nearbyObjects = Physics.OverlapSphere(transform.position, speechBubbleRange);
+
+            foreach (Collider objects in nearbyObjects)
+            {
+                QuestAssigner questAssigner = objects.transform.GetComponentInParent<QuestAssigner>();
+                Debug.Log(objects.transform.name);
+                if(questAssigner != null) return questAssigner;
+            }
+            return null;
+        }
+
+        private void InteractionCheckCollectible()
+        {
+            CollectibleGiver interactable = GetCollectible();
+
+            if (interactable == null) return;
+
+            Debug.Log("Interacted with: " + interactable.transform.name);
+            interactable.givePlayerCollectible();
+        }
+
+        private void InteractionCheckNPC()
+        {
+            InteractableInfo interactable = GetInteractableObject();
+
+            if (interactable == null)
+            {
+                return;
+            }
+
+            Debug.Log("Interacted with: " + interactable.name);
+
+            /*
+                * PLEASE READ ME FIRST
+                * Here we can have the logic to grab an item,
+                * open doors, etc.
+                * Like interactable events kind of stuff.
+                */
+
+            //NPC
+            NPCInterectable interactableNPC = interactable.GetComponentInParent<NPCInterectable>();
+
+            if (interactableNPC != null)
+            {
+                interactableNPC.Interact();
+
+                if (speechBubbleUI != null)
+                {
+                    if (speechBubbleUI.isSpeechBubbleActive == true)
+                    {
+                        currentSpeechBubbleNPC = interactableNPC;
+                    }
+                }
+            }
+
+            else
+            {
+                Debug.Log("This interable doesn't have the NPC component.");
             }
         }
 
@@ -177,6 +218,36 @@ namespace Game.Testing
             {
 
                 InteractableInfo info = objects.GetComponentInParent<InteractableInfo>();
+
+                if (info != null)
+                {
+                    if (objects.CompareTag("Interactable"))
+                    {
+                        float distance = Vector3.Distance(transform.position, objects.ClosestPoint(transform.position));
+
+                        if (distance <= closestDistance)
+                        {
+                            closestDistance = distance;
+                            closestInteractable = info;
+                        }
+                    }
+                }
+            }
+
+            return closestInteractable;
+        }
+
+        public CollectibleGiver GetCollectible()
+        {
+            Collider[] nearbyObjects = Physics.OverlapSphere(transform.position, interactionRange);
+
+            CollectibleGiver closestInteractable = null;
+            float closestDistance = interactionRange;
+
+            foreach (Collider objects in nearbyObjects)
+            {
+
+                CollectibleGiver info = objects.GetComponentInParent<CollectibleGiver>();
 
                 if (info != null)
                 {

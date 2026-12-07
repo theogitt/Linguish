@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Game.Testing
@@ -13,6 +14,8 @@ namespace Game.Testing
         [SerializeField] private SpeechBubbleUI speechBubbleUI;
         [SerializeField] private Transform speechBubblePoint;
         [SerializeField] private Transform ripplePoint;
+        //Only used if there is a quest
+        private bool givenQuest = false;
 
         // private bool isTalking = false;
 
@@ -58,6 +61,11 @@ namespace Game.Testing
                     if (speechBubbleUI != null)
                     {
                         speechBubbleUI.StartSpeechBubbleSequence(Data, speechBubblePoint, ripplePoint);
+                        if (!givenQuest)
+                        {
+                            GetComponent<QuestAssigner>().assignQuest();
+                            this.givenQuest = true;
+                        } 
                     }
                 }
             }

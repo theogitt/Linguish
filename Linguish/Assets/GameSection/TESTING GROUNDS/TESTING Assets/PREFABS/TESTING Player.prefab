@@ -124,6 +124,7 @@ GameObject:
   - component: {fileID: 2224203072669895872}
   - component: {fileID: 8425505274452660090}
   - component: {fileID: 6182901353073214784}
+  - component: {fileID: 2819987763452504140}
   m_Layer: 0
   m_Name: TESTING Player
   m_TagString: Player
@@ -145,6 +146,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2314523453351159591}
+  - {fileID: 1629457973889642355}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &2224203072669895872
@@ -189,6 +191,7 @@ MonoBehaviour:
   advanceDialogue: 9
   dialogueUI: {fileID: 0}
   speechBubbleUI: {fileID: 0}
+  speechBubbleRange: 3
 --- !u!114 &6182901353073214784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,6 +208,52 @@ MonoBehaviour:
   spd: 12
   SmoothTurn: 0.1
   turnSmoothVelocity: 0.1
+--- !u!114 &2819987763452504140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3695830530107162338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6abdc525fc4d143b577da17389adb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestHandler
+  playerInventory: []
+  craftingMenu: {fileID: 0}
+  itemDisplayTransform: {fileID: 1629457973889642355}
+--- !u!1 &6217900931889163739
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1629457973889642355}
+  m_Layer: 0
+  m_Name: Carrier
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1629457973889642355
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6217900931889163739}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.67, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6642238034992891989}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3085569717661591690
 PrefabInstance:
   m_ObjectHideFlags: 0

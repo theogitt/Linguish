@@ -246,9 +246,9 @@ namespace Game.Testing
             RectTransform bubbleRectTransform = bubble.GetComponent<RectTransform>();
 
             bubbleRectTransform.anchoredPosition = offset;
-            Debug.Log("bubbleRectTransform.localScale before: " + bubbleRectTransform.localScale);
+            //Debug.Log("bubbleRectTransform.localScale before: " + bubbleRectTransform.localScale);
             bubbleRectTransform.localScale = new Vector3(scaleMultiplier * originalScale.x, scaleMultiplier * originalScale.y, 1f);
-            Debug.Log("bubbleRectTransform.localScale after: " + bubbleRectTransform.localScale);
+            //Debug.Log("bubbleRectTransform.localScale after: " + bubbleRectTransform.localScale);
 
             bubble.alpha = opacity;
 

@@ -8,16 +8,26 @@ public class QuestHandler : MonoBehaviour
 
     [SerializeField] private List<Collectble> playerInventory = new List<Collectble>();
     [SerializeField] GameObject craftingMenu;
+    [SerializeField] Transform itemDisplayTransform;
 
     public void Awake()
     {
-        FindAnyObjectByType<GlyphGrid>().phraseValidated += debugCompletion;
+        //FindAnyObjectByType<GlyphGrid>().phraseValidated += debugCompletion;
+    }
+
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.G))
+        {
+            this.playerInventory.Clear();
+            this.displayItem(null);
+        }
     }
 
     public void giveQuest(Quest quest)
     {
         this.activeQuest = quest;
-        Debug.Log(quest.questDescription);
+        playerInventory.Clear();
         if(this.activeQuest.questType == QuestType.WordCrafting)
         {
             craftingMenu.SetActive(true);
@@ -33,6 +43,7 @@ public class QuestHandler : MonoBehaviour
 
     public bool checkQuestForCompletion()
     {
+        if(this.activeQuest == null) return true;
         //Validation method for if the active quest is a collection style quest
         if(this.activeQuest.questType  == QuestType.Collection)
         {
@@ -42,7 +53,6 @@ public class QuestHandler : MonoBehaviour
                 if(!playerInventory.Contains(collectible)) return false;
             }
             //if the player isn't missing any items, clear their inventory and then return true
-            playerInventory.Clear();
             return true;
         }
         //Valudation method for if the active quest is a word crafting style quest
@@ -53,10 +63,26 @@ public class QuestHandler : MonoBehaviour
         return false;
     }
 
-    public void addToPlayerInventory(Collectble collectible)
+    public void addToPlayerInventory(Collectble collectible, bool shouldClearInventory = true)
     {
+        if(collectible == null) return;
+        if(shouldClearInventory) this.playerInventory.Clear();
         this.playerInventory.Add(collectible);
-        Debug.Log(collectible.collectibleName);
-        Debug.Log(checkQuestForCompletion());
+    }
+
+    public void displayItem(GameObject gameObject)
+    {
+        foreach(Transform transform in itemDisplayTransform)
+            Destroy(transform.gameObject);
+        
+        if(gameObject == null) return;
+        
+        GameObject clone = Instantiate(gameObject, itemDisplayTransform.position,Quaternion.identity,itemDisplayTransform);
+        Component[] cloneComponents = clone.GetComponentsInChildren<Component>(true);
+        foreach(Component component in cloneComponents)
+        {
+            if(!(component is Transform) && !(component is MeshFilter) && !(component is MeshRenderer))
+            Destroy(component);
+        }
     }
 }

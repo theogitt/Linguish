@@ -8,7 +8,8 @@ public class CollectibleGiver : MonoBehaviour
     public void givePlayerCollectible()
     {
         if(this.hasGiven) return;
-        FindAnyObjectByType<QuestHandler>()?.addToPlayerInventory(collectible);        
-        this.hasGiven = true;
+        FindAnyObjectByType<QuestHandler>()?.addToPlayerInventory(collectible);      
+        FindAnyObjectByType<QuestHandler>()?.displayItem(gameObject);      
+        //this.hasGiven = true;
     }
 }
