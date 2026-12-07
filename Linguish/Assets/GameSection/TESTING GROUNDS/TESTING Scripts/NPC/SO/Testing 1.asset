@@ -20,8 +20,10 @@ MonoBehaviour:
   npcDialogue: Hello, Anthony here, this is just a test dialgoue to figure out if
     Dialogue system works
   npcSpeechBubble:
+  - "\u3042\u304B\u3055\u305F\u306A\u306F\u307E\u3089\u3044\u304D\u3057\u3061\u306B\u3072\u307F"
   - "\u306A\u3057"
   - "\u306A\u3061"
   - "\u306A\u306B"
-  - Well, safe travels!
-  npcConditionalSpeechBubble: []
+  - "\u305F"
+  npcConditionalSpeechBubble:
+  - 
