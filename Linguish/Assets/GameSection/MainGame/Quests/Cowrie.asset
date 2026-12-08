@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5da8e7a23404d4b85886af538478e0, type: 3}
   m_Name: Cowrie
   m_EditorClassIdentifier: Assembly-CSharp::Word
-  wordImage: {fileID: 21300000, guid: 54a6039d3ac7b9b4ba54b275807238b9, type: 3}
+  wordImage: {fileID: 21300000, guid: 580ff99f01f6af84bb834ef891d1a45e, type: 3}
   wordMeaning: Money
   wordInLanguage: "\u306B"
   wordCategory: 1

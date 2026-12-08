@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5da8e7a23404d4b85886af538478e0, type: 3}
   m_Name: Flowerr
   m_EditorClassIdentifier: Assembly-CSharp::Word
-  wordImage: {fileID: 21300000, guid: 981ac604196e44a44b838988c3f78f25, type: 3}
+  wordImage: {fileID: 21300000, guid: b6c5c37c259779d46b570342bd8feb39, type: 3}
   wordMeaning: Plant
   wordInLanguage: "\u3061"
   wordCategory: 1
