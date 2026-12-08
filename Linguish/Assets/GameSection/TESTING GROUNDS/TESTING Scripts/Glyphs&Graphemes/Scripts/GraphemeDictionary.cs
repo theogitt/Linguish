@@ -15,17 +15,19 @@ public class GraphemeDictionary : MonoBehaviour
 
     [Header("Selected Grapheme Display")]
     [SerializeField] private Image displayImage;
-    [SerializeField] private Image symbolImage;
+    [SerializeField] private TextMeshProUGUI symbolText;
     [SerializeField] private TextMeshProUGUI displayText;
+    [SerializeField] private WordCategory currentCategory = WordCategory.Noun;
     private Word[] wordsOfCategory;
+    private bool isShowing = true;
     public List<Word> UnlockedGraphemes
     {
         get {return this.unlockedGraphemes;}
     }
-    public void unlockGrapheme(Word grapheme)
+    public void unlockGrapheme(Word word)
     {
-        if(unlockedGraphemes.Contains(grapheme)) return;
-        else unlockedGraphemes.Add(grapheme);
+        if(unlockedGraphemes.Contains(word)) return;
+        else unlockedGraphemes.Add(word);
         
     }
 
@@ -38,10 +40,27 @@ public class GraphemeDictionary : MonoBehaviour
         
         return returnString.ToString();
     }
-
     private void Start()
     {
-        populateDictionary(WordCategory.Verb);
+        toggleVisibility();
+    }
+
+    public void changeCategory(WordCategory wordCategory)
+    {
+        this.currentCategory = wordCategory;
+        if(this.isShowing) populateDictionary(this.currentCategory);
+    }
+
+    public void toggleVisibility()
+    {
+        if (isShowing)
+            transform.GetChild(0).gameObject.SetActive(false);
+        else
+        {
+            transform.GetChild(0).gameObject.SetActive(true);
+            populateDictionary(currentCategory);
+        }
+        this.isShowing = !this.isShowing;
     }
 
     public void populateDictionary(WordCategory wordCategory)
@@ -62,6 +81,7 @@ public class GraphemeDictionary : MonoBehaviour
     {
         this.displayImage.sprite = wordsOfCategory[dictionarySelection].wordImage;
         this.displayText.text = wordsOfCategory[dictionarySelection].wordMeaning;
+        this.symbolText.text = wordsOfCategory[dictionarySelection].wordInLanguage;
     }
 
     private List<Word> getCategoryCount(WordCategory wordCategory)

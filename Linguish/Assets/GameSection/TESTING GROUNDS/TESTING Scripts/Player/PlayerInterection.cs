@@ -99,7 +99,10 @@ namespace Game.Testing
 
         private bool ProgressQuest()
         {
-            if (!FindAnyObjectByType<QuestHandler>().checkQuestForCompletion()) return false;
+            QuestHandler questHandler = FindAnyObjectByType<QuestHandler>();
+            if (!questHandler.checkQuestForCompletion()) return false;
+
+            questHandler.giveQuestReward();
 
             QuestAssigner questAssigner = GetQuestAssigner();
             questAssigner?.assignQuest();

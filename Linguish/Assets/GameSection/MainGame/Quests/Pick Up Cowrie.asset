@@ -18,3 +18,4 @@ MonoBehaviour:
   requiredObjects:
   - {fileID: 11400000, guid: 5254ace69ebfcd842ac8a1f79955b81b, type: 2}
   requiredWordToCraft: {fileID: 0}
+  dictionaryUnlock: {fileID: 0}

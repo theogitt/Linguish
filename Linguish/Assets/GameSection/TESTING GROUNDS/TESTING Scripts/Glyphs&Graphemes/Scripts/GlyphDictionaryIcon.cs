@@ -10,6 +10,7 @@ public class GlyphDictionaryIcon : MonoBehaviour
     private Image graphemeImage;
     private TextMeshProUGUI graphemeName;
     private int angleCounts = 0;
+    private Color nullColor;
     [SerializeField] private int currentAngle = 0;
 
     public int CurrentAngle
@@ -21,6 +22,7 @@ public class GlyphDictionaryIcon : MonoBehaviour
     public void Awake()
     {
         graphemeImage = GetComponent<Image>();
+        nullColor = graphemeImage.color;
         graphemeName = GetComponentInChildren<TextMeshProUGUI>();
     }
 
@@ -35,10 +37,17 @@ public class GlyphDictionaryIcon : MonoBehaviour
 
     public void setVisual(Word grapheme, VisualStyle visualStyle = VisualStyle.IMAGE)
     {
-        if(grapheme == null) return;
+        if(grapheme == null)
+        {
+            return;
+        } 
         this.currentAngle = 0;
         graphemeImage.sprite = grapheme.wordImage;
         if(visualStyle == VisualStyle.IMAGE_AND_TEXT) graphemeName.text = grapheme.wordMeaning;
+        if(grapheme.wordCategory != WordCategory.Null)
+            this.graphemeImage.color = Color.white;
+        else
+            this.graphemeImage.color = nullColor;
     }
 
     public void selectGrapheme()

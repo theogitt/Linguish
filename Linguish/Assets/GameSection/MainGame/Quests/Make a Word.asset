@@ -17,3 +17,4 @@ MonoBehaviour:
   questType: 1
   requiredObjects: []
   requiredWordToCraft: {fileID: 11400000, guid: b748a10feb160b640ab2f6cdae3c7e8f, type: 2}
+  dictionaryUnlock: {fileID: 11400000, guid: b748a10feb160b640ab2f6cdae3c7e8f, type: 2}

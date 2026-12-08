@@ -17,11 +17,7 @@ public class titleScreen : MonoBehaviour
     {
         SettingsPanel.SetActive(false);
         CreditsPanel.SetActive(false);
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
         Button startButton  = StartButton.GetComponent<Button>();
         startButton.onClick.AddListener(onStart);
 
@@ -33,7 +29,12 @@ public class titleScreen : MonoBehaviour
 
         Button quitButton = QuitButton.GetComponent<Button>();
         quitButton.onClick.AddListener(onQuit);
+    }
 
+    // Update is called once per frame
+    void Update()
+    {
+        
     }
 
     public void onStart()

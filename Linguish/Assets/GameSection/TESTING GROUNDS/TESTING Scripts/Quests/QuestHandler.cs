@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public class QuestHandler : MonoBehaviour
 {
@@ -40,8 +41,7 @@ public class QuestHandler : MonoBehaviour
         if(this.activeQuest.questType == QuestType.WordCrafting)
         {
             this.wordQuestComplete = false;
-            craftingMenu.SetActive(true);
-            craftingMenu.GetComponentInChildren<GlyphGrid>().assignWord(this.activeQuest.requiredWordToCraft);
+            StartCoroutine(openGrid(0f));
         }
     }
 
@@ -73,11 +73,24 @@ public class QuestHandler : MonoBehaviour
         return false;
     }
 
+    private IEnumerator openGrid(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        craftingMenu.SetActive(true);
+        craftingMenu.GetComponentInChildren<GlyphGrid>().assignWord(this.activeQuest.requiredWordToCraft);
+    }
+
     public void addToPlayerInventory(Collectble collectible, bool shouldClearInventory = true)
     {
         if(collectible == null) return;
         if(shouldClearInventory) this.playerInventory.Clear();
         this.playerInventory.Add(collectible);
+    }
+
+    public void giveQuestReward()
+    {
+        if(this.activeQuest.dictionaryUnlock != null) 
+            FindAnyObjectByType<GraphemeDictionary>().unlockGrapheme(this.activeQuest.dictionaryUnlock);
     }
 
     public void displayItem(GameObject gameObject)

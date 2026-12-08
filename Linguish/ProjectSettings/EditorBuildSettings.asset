@@ -12,10 +12,10 @@ EditorBuildSettings:
     path: Assets/GameSection/TitleScreen/Scene/TitleScreen.unity
     guid: b5257531d0096104da3fc30bab588f65
   - enabled: 1
-    path: Assets/GameSection/Cutscene/BeginningCutscene/Scene/BeginningCutscene.unity
-    guid: 42082fa353adc7449a4040a2ec803099
-  - enabled: 1
     path: Assets/GameSection/MainGame/Scene/MainGame.unity
     guid: 6490935977ec3984aaaa0fdbca1068fc
+  - enabled: 1
+    path: Assets/GameSection/Cutscene/BeginningCutscene/Scene/BeginningCutscene.unity
+    guid: 42082fa353adc7449a4040a2ec803099
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -8,6 +8,7 @@ public class Quest : ScriptableObject
     public QuestType questType;
     public Collectble[] requiredObjects;
     public Word requiredWordToCraft;
+    public Word dictionaryUnlock;
 }
 
 public enum QuestType
