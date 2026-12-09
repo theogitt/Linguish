@@ -1,139 +1,254 @@
-import re
-import time
 import cv2
-import pytesseract
+import math
+import time
+import numpy as np
 import serial
 
-PORT = "COM3"       # Change to your Arduino's port
-CAMERA_NUMBER = 0   # Try 1 if the webcam does not open
+CAMERA_NUMBER = 0
+PORT = "/dev/cu.usbmodem101"
 
-TARGET_CODES = ["1011", "1022"]  # Left cube, then right cube
 
-# On Windows, if needed, uncomment this and update the path:
-# pytesseract.pytesseract.tesseract_cmd = (
-#     r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-# )
+def find_pink_shapes(frame):
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
-# These are the two camera areas where the labels are expected.
-# Adjust these numbers if your cubes appear in different places.
-LEFT_ROI = (0.05, 0.25, 0.48, 0.75)
-RIGHT_ROI = (0.52, 0.25, 0.95, 0.75)
+    # Look only for pink pixels.
+    pink1 = cv2.inRange(
+        hsv,
+        np.array([140, 45, 60]),
+        np.array([179, 255, 255]),
+    )
+    pink2 = cv2.inRange(
+        hsv,
+        np.array([0, 45, 60]),
+        np.array([10, 255, 255]),
+    )
+    mask = cv2.bitwise_or(pink1, pink2)
 
-arduino = serial.Serial(PORT, 9600, timeout=0.01)
-time.sleep(2)  # The Arduino restarts when the serial connection opens
+    # Remove small bits of color noise.
+    kernel = np.ones((3, 3), np.uint8)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+
+    contours, _ = cv2.findContours(
+        mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+    )
+
+    shapes = []
+    frame_area = frame.shape[0] * frame.shape[1]
+
+    for contour in contours:
+        area = cv2.contourArea(contour)
+
+        if area < 300 or area > frame_area * 0.25:
+            continue
+
+        perimeter = cv2.arcLength(contour, True)
+        if perimeter == 0:
+            continue
+
+        polygon = cv2.approxPolyDP(contour, 0.04 * perimeter, True)
+        x, y, width, height = cv2.boundingRect(contour)
+        ratio = width / float(height)
+
+        shape_name = ""
+
+        # Separate upright and upside-down triangles.
+        if len(polygon) == 3 and cv2.isContourConvex(polygon):
+            vertex_y_values = sorted(
+                int(point[0][1]) for point in polygon
+            )
+
+            top_gap = vertex_y_values[1] - vertex_y_values[0]
+            bottom_gap = vertex_y_values[2] - vertex_y_values[1]
+
+            if top_gap > height * 0.18:
+                shape_name = "upright_triangle"
+            elif bottom_gap > height * 0.18:
+                shape_name = "inverted_triangle"
+
+        # A square has four corners and similar width and height.
+        elif (
+            len(polygon) == 4
+            and cv2.isContourConvex(polygon)
+            and 0.7 <= ratio <= 1.3
+        ):
+            shape_name = "square"
+
+        # A circle has a smooth outline.
+        else:
+            circularity = 4 * math.pi * area / (perimeter * perimeter)
+
+            if 0.7 <= ratio <= 1.3 and circularity > 0.75:
+                shape_name = "circle"
+
+        if shape_name:
+            shapes.append({
+                "name": shape_name,
+                "box": (x, y, width, height),
+                "center_y": y + height / 2,
+            })
+
+    return shapes, mask
+
+
+def has_correct_sequence(shapes):
+    # Read recognized shapes from left to right.
+    ordered_shapes = sorted(
+        shapes,
+        key=lambda shape: shape["box"][0] + shape["box"][2] / 2
+    )
+
+    # The exact correct order.
+    expected_order = [
+        "upright_triangle",
+        "circle",
+        "square",
+        "inverted_triangle",
+    ]
+
+    names = [shape["name"] for shape in ordered_shapes]
+
+    if names != expected_order:
+        return False
+
+    # Check that each shape is next to the one after it.
+    for i in range(len(ordered_shapes) - 1):
+        first = ordered_shapes[i]
+        second = ordered_shapes[i + 1]
+
+        first_x, first_y, first_w, first_h = first["box"]
+        second_x, second_y, second_w, second_h = second["box"]
+
+        same_row = (
+            abs(first["center_y"] - second["center_y"])
+            < max(first_h, second_h)
+        )
+
+        gap = second_x - (first_x + first_w)
+        close_together = -10 <= gap <= max(first_w, second_w) * 2
+
+        if not same_row or not close_together:
+            return False
+
+    return True
+
+
+# Connect to the Arduino. Close Serial Monitor before running this program.
+try:
+    arduino = serial.Serial(PORT, 9600, timeout=1)
+except serial.SerialException as error:
+    raise SystemExit(
+        f"Could not connect to the Arduino. Check PORT and close Serial Monitor.\n{error}"
+    )
+
+# The Arduino restarts when Python opens the port.
+time.sleep(2)
 
 camera = cv2.VideoCapture(CAMERA_NUMBER)
-occupied = [False, False]
-last_command = ""
 
+if not camera.isOpened():
+    arduino.close()
+    raise SystemExit("Could not open the camera. Try CAMERA_NUMBER = 1.")
 
-def read_four_digits(image):
-    """Try to read a four-digit code from one camera crop."""
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    gray = cv2.resize(
-        gray, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC
-    )
+solved = False
+last_print_time = 0
+last_sent = None
 
-    _, clean_image = cv2.threshold(
-        gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
-    )
+print(
+    "Looking for: upright triangle, circle, square, inverted triangle..."
+)
 
-    settings = (
-        "--oem 3 --psm 7 "
-        "-c tessedit_char_whitelist=0123456789"
-    )
+try:
+    while True:
+        success, frame = camera.read()
 
-    text = pytesseract.image_to_string(clean_image, config=settings)
-    digits = re.sub(r"\D", "", text)
+        if not success:
+            print("Could not read from the camera.")
+            break
 
-    if len(digits) == 4:
-        return digits
+        # Flip the view left-to-right.
+        frame = cv2.flip(frame, 1)
 
-    return ""
+        if not solved:
+            shapes, pink_mask = find_pink_shapes(frame)
 
+            if has_correct_sequence(shapes):
+                solved = True
+                message = "CORRECT"
+                color = (0, 150, 0)
+                result = "CORRECT"
+                print("CORRECT — stopped checking shapes.", flush=True)
 
-def crop_area(frame, roi):
-    """Crop a rectangle using proportions of the camera image."""
-    height, width = frame.shape[:2]
-    x1, y1, x2, y2 = roi
+                # Keep the camera window open, but close the mask preview.
+                try:
+                    cv2.destroyWindow("Pink color detected")
+                except cv2.error:
+                    pass
+            else:
+                message = "INCORRECT"
+                color = (0, 0, 200)
+                result = "INCORRECT"
 
-    left = int(x1 * width)
-    top = int(y1 * height)
-    right = int(x2 * width)
-    bottom = int(y2 * height)
+                # Print INCORRECT once per second while checking.
+                now = time.time()
+                if now - last_print_time >= 1:
+                    print("INCORRECT", flush=True)
+                    last_print_time = now
 
-    return frame[top:bottom, left:right], (left, top, right, bottom)
+                cv2.imshow("Pink color detected", pink_mask)
 
+            # Draw boxes and labels around recognized pink shapes.
+            for shape in shapes:
+                x, y, width, height = shape["box"]
 
-while True:
-    # Read the Arduino's latest foil sensor message.
-    while arduino.in_waiting:
-        line = arduino.readline().decode(errors="ignore").strip()
+                cv2.rectangle(
+                    frame,
+                    (x, y),
+                    (x + width, y + height),
+                    (255, 0, 0),
+                    2,
+                )
+                cv2.putText(
+                    frame,
+                    shape["name"],
+                    (x, y - 8),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7,
+                    (255, 0, 0),
+                    2,
+                )
+        else:
+            # Keep the camera live, but stop checking shapes.
+            message = "CORRECT"
+            color = (0, 150, 0)
+            result = "CORRECT"
 
-        if line.startswith("P:") and len(line) >= 4:
-            occupied = [line[2] == "1", line[3] == "1"]
+        # Tell the Arduino when the result changes.
+        if result != last_sent:
+            arduino.write((result + "\n").encode())
+            last_sent = result
 
-    success, frame = camera.read()
+        cv2.putText(
+            frame,
+            message,
+            (20, 40),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1,
+            color,
+            3,
+        )
 
-    if not success:
-        print("Could not read from the webcam.")
-        break
+        cv2.imshow("Shape camera", frame)
 
-    left_crop, left_box = crop_area(frame, LEFT_ROI)
-    right_crop, right_box = crop_area(frame, RIGHT_ROI)
+        # Press Q to close the camera.
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
 
-    left_code = read_four_digits(left_crop)
-    right_code = read_four_digits(right_crop)
+finally:
+    try:
+        arduino.write(b"WAIT\n")
+        arduino.close()
+    except serial.SerialException:
+        pass
 
-    # Wait until both foil sensors detect cubes and both codes are read.
-    if not all(occupied):
-        command = "WAIT"
-        message = "Place both cubes in the spaces"
-    elif not left_code or not right_code:
-        command = "WAIT"
-        message = "Camera cannot read both codes yet"
-    elif [left_code, right_code] == TARGET_CODES:
-        command = "CORRECT"
-        message = "Correct!"
-    else:
-        command = "WRONG"
-        message = "Incorrect"
-
-    # Send a command only when the result changes.
-    if command != last_command:
-        arduino.write((command + "\n").encode())
-        last_command = command
-
-    # Show the camera areas and the codes it read.
-    cv2.rectangle(frame, left_box[:2], left_box[2:], (255, 0, 0), 2)
-    cv2.rectangle(frame, right_box[:2], right_box[2:], (0, 0, 255), 2)
-
-    cv2.putText(
-        frame,
-        f"Left: {left_code or '?'}  Right: {right_code or '?'}",
-        (20, 35),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.7,
-        (0, 0, 0),
-        2
-    )
-
-    cv2.putText(
-        frame,
-        message,
-        (20, 70),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.7,
-        (0, 128, 0),
-        2
-    )
-
-    cv2.imshow("Puzzle camera", frame)
-
-    # Press Q to close the program.
-    if cv2.waitKey(1) & 0xFF == ord("q"):
-        break
-
-camera.release()
-arduino.close()
-cv2.destroyAllWindows()
+    camera.release()
+    cv2.destroyAllWindows()
